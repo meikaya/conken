@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: black;
+    color: #fff;
+    height: 64px;
+    text-align: center;
+
+    h1 {
+        line-height: 64px;
+    }
+}
+
+main {
+    background: orange;
+    height: 100vh;
+    
+    .left-container {
+    background: pink;
+        width: 30%;
+        float: left;
+        padding: 16px;
+    }
+
+    .right-container {
+        
+    background: lightblue;
+        width: 70%;
+        float: left;
+        padding: 16px;
+    }
+
+    .category-list {
+        list-style: none;
+    }
+
+    .category-list li {
+        background: #fff;
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .category-list li:hover,
+    .category-list li:focus {
+        background: #ffe7b5;
+        outline: none;
+    }
+
+    .category-list li.is-active {
+        background: #ffd180;
+        font-weight: 700;
+    }
+
+    #folder-title {
+        margin-bottom: 12px;
+    }
+
+    #folder-list {
+        list-style: none;
+    }
+
+    #folder-list li {
+        background: #fff;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        overflow: hidden;
+    }
+
+    .folder-toggle {
+        width: 100%;
+        border: none;
+        background: transparent;
+        text-align: left;
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+    }
+
+    .folder-marker {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .folder-description {
+        display: none;
+        padding: 0 12px 12px;
+        color: #333;
+        line-height: 1.5;
+    }
+
+    .download-btn {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        background: #1976d2;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .download-btn:hover {
+        background: #155fa0;
+    }
+
+    /* 新規作成ボタンの微調整 */
+    .right-container > .download-btn {
+        background: #2e7d32;
+    }
+
+    .right-container > .download-btn:hover {
+        background: #256126;
+    }
+
+    .folder-item.is-open .folder-description {
+        display: block;
+    }
+}
+
+footer {
+    background-color: black;
+    color: #fff;
+    height: 64px;
+    text-align: center;
+
+    p {
+        line-height: 64px;
+    }
+}

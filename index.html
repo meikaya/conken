@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <script src="script/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>My Website</h1>
+      <nav style="position:absolute;right:16px;top:8px;display:flex;gap:8px;align-items:center;">
+        <a href="mypage.html" id="mypage-link">マイページ</a>
+        <button id="login-btn">ログイン</button>
+        <span id="user-label" style="font-size:14px;color:#fff"></span>
+      </nav>
+    </header>
+
+    <main>
+      <div class="left-container">
+        <ul class="category-list">
+          <li data-category="game" class="is-active" tabindex="0">ゲーム</li>
+          <li data-category="web" tabindex="0">webサイト</li>
+          <li data-category="music" tabindex="0">音楽</li>
+        </ul>
+      </div>
+      <div class="right-container">
+        <h2 id="folder-title">ゲームのフォルダー一覧</h2>
+        <ul id="folder-list"></ul>
+      </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 My Website. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
+
+<!-- これからしたいこと・ログインボタンを押したら現れる文に性と名の間にスペースを入れないを入れる。ログインしたらログインボタンをログアウトボタンにする。ログインボタンをログイン・新規登録ボタンに名前を変える。マイページに自分が投稿した作品が表示されない。 -->

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>新規作成</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
+  </head>
+  <body>
+    <main style="padding:24px;">
+      <h1>新規フォルダー投稿</h1>
+      <form id="upload-form">
+        <label>カテゴリ
+          <select name="category">
+            <option value="game">ゲーム</option>
+            <option value="web">webサイト</option>
+            <option value="music">音楽</option>
+          </select>
+        </label>
+        <br><br>
+        <label>フォルダー名<br>
+          <input name="name" required>
+        </label>
+        <br><br>
+        <label>説明<br>
+          <textarea name="description" rows="4"></textarea>
+        </label>
+        <br><br>
+        <label>ZIPファイル（複数ファイルをまとめてアップ）<br>
+          <input type="file" name="zipfile" accept=".zip" required>
+        </label>
+        <br><br>
+        <button type="submit">投稿</button>
+        <a href="index.html" style="margin-left:12px;">キャンセル</a>
+      </form>
+
+    <script src="script/upload-script.js"></script>
+    </main>
+  </body>
+</html>

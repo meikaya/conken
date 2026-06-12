@@ -1,0 +1,39 @@
+{
+  "game": [
+    {
+      "name": "めいめい",
+      "description": "ｓｄ",
+      "files": [
+        "めいめい.zip",
+        "国語"
+      ]
+    },
+    {
+      "name": "こくｇｐ",
+      "description": "ｄｋｄｓｄｇｆｈｇｊｋｊｈｊｇｈｆｇｄｆｓだｓ",
+      "files": [
+        "こくｇｐ.zip",
+        "国語"
+      ],
+      "key": "こくｇｐ"
+    },
+    {
+      "name": "ｋ",
+      "description": "ｄ",
+      "files": [
+        "国語"
+      ],
+      "key": "ｋ"
+    },
+    {
+      "name": "ｇｇ",
+      "description": "ｄｄ",
+      "files": [
+        "国語"
+      ],
+      "key": "ｇｇ"
+    }
+  ],
+  "web": [],
+  "music": []
+}
