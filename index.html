@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Document</title>
     <link rel="stylesheet" href="css/stylesheet.css">
+    <script src="script/conken-data.js" defer></script>
     <script src="script/script.js" defer></script>
   </head>
   <body>
@@ -12,7 +13,7 @@
       <h1>My Website</h1>
       <nav style="position:absolute;right:16px;top:8px;display:flex;gap:8px;align-items:center;">
         <a href="mypage.html" id="mypage-link">マイページ</a>
-        <button id="login-btn">ログイン</button>
+        <button id="login-btn">ログイン・新規登録</button>
         <span id="user-label" style="font-size:14px;color:#fff"></span>
       </nav>
     </header>
@@ -20,6 +21,7 @@
     <main>
       <div class="left-container">
         <ul class="category-list">
+          <li data-page="mypage" tabindex="0">マイページ</li>
           <li data-category="game" class="is-active" tabindex="0">ゲーム</li>
           <li data-category="web" tabindex="0">webサイト</li>
           <li data-category="music" tabindex="0">音楽</li>
@@ -37,4 +39,10 @@
   </body>
 </html>
 
-<!-- これからしたいこと・ログインボタンを押したら現れる文に性と名の間にスペースを入れないを入れる。ログインしたらログインボタンをログアウトボタンにする。ログインボタンをログイン・新規登録ボタンに名前を変える。マイページに自分が投稿した作品が表示されない。 -->
+
+<!-- これからの流れ
+ギットハブのページだと新規作成ができない！
+GitHub Pages だけでも最低限動くように、ブラウザ内保存の経路を追加した 
+複数端末・複数人で共有する本格運用には、別のバックエンドが必要らしい
+どうしよ
+-->

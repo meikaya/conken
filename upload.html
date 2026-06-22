@@ -11,7 +11,7 @@
       <h1>新規フォルダー投稿</h1>
       <form id="upload-form">
         <label>カテゴリ
-          <select name="category">
+          <select name="category" id="category-select">
             <option value="game">ゲーム</option>
             <option value="web">webサイト</option>
             <option value="music">音楽</option>
@@ -33,7 +33,9 @@
         <button type="submit">投稿</button>
         <a href="index.html" style="margin-left:12px;">キャンセル</a>
       </form>
+      <p id="upload-status" style="margin-top:16px;color:#b00;"></p>
 
+    <script src="script/conken-data.js"></script>
     <script src="script/upload-script.js"></script>
     </main>
   </body>

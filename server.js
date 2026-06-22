@@ -34,6 +34,10 @@ function saveData(data) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf8');
 }
 
+function normalizeUserName(value) {
+  return String(value || '').replace(/\s+/g, '');
+}
+
 app.get('/api/folders', (req, res) => {
   const data = loadData();
   res.json(data);
@@ -44,6 +48,8 @@ app.post('/api/upload', upload.single('zipfile'), (req, res) => {
   if (!category || !name || !req.file || !uploader) {
     return res.status(400).json({ error: 'category, name, uploader and zipfile are required' });
   }
+
+  const normalizedUploader = normalizeUserName(uploader);
 
   const safeName = name.replace(/[\\/\s]+/g, '_');
   const destDir = path.join(FOLDER_ROOT, safeName);
@@ -66,7 +72,7 @@ app.post('/api/upload', upload.single('zipfile'), (req, res) => {
     // Update metadata (store safe key for filesystem and original name for display)
     const data = loadData();
     if (!data[category]) data[category] = [];
-    data[category].push({ name, description, files, key: safeName, uploader });
+    data[category].push({ name, description, files, key: safeName, uploader: normalizedUploader });
     saveData(data);
 
     res.json({ ok: true });
@@ -129,12 +135,12 @@ app.listen(PORT, () => {
 
 // ユーザーの投稿一覧を返す
 app.get('/api/myuploads', (req, res) => {
-  const user = req.query.user;
+  const user = normalizeUserName(req.query.user);
   if (!user) return res.status(400).json({ error: 'user query required' });
   const data = loadData();
   const result = {};
   for (const cat of Object.keys(data)) {
-    result[cat] = (data[cat] || []).filter((it) => it.uploader === user);
+    result[cat] = (data[cat] || []).filter((it) => !it.uploader || normalizeUserName(it.uploader) === user);
   }
   res.json(result);
 });
@@ -143,11 +149,12 @@ app.get('/api/myuploads', (req, res) => {
 app.put('/api/upload/:key', express.json(), (req, res) => {
   const key = req.params.key;
   const { user, description } = req.body;
+  const normalizedUser = normalizeUserName(user);
   if (!user) return res.status(400).json({ error: 'user required' });
   const data = loadData();
   let found = false;
   for (const cat of Object.keys(data)) {
-    const item = (data[cat] || []).find((it) => it.key === key && it.uploader === user);
+    const item = (data[cat] || []).find((it) => it.key === key && normalizeUserName(it.uploader) === normalizedUser);
     if (item) {
       if (description !== undefined) item.description = description;
       found = true;
@@ -162,12 +169,12 @@ app.put('/api/upload/:key', express.json(), (req, res) => {
 // 投稿を削除
 app.delete('/api/upload/:key', (req, res) => {
   const key = req.params.key;
-  const user = req.query.user;
+  const user = normalizeUserName(req.query.user);
   if (!user) return res.status(400).json({ error: 'user query required' });
   const data = loadData();
   let removed = false;
   for (const cat of Object.keys(data)) {
-    const idx = (data[cat] || []).findIndex((it) => it.key === key && it.uploader === user);
+    const idx = (data[cat] || []).findIndex((it) => it.key === key && normalizeUserName(it.uploader) === user);
     if (idx !== -1) {
       // remove folder
       const destDir = path.join(FOLDER_ROOT, key);
